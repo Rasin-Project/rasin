@@ -1,0 +1,34 @@
+{
+ "seed": "T2",
+ "sha256": "1a9c8b85786c39941093077eb4a2707d2084135907b266b034eccb31513256ea",
+ "status": "TOY (invented example; not a real rule)",
+ "clauses": [
+  {
+   "type": "TITLE",
+   "quote": "TOY HEDGEHOG:"
+  },
+  {
+   "type": "NORM",
+   "quote": "Never cover the seed bed while a hedgehog is in it, because the bed is on the hedgehog's path.",
+   "rules": [
+    {
+     "id": "T2.1",
+     "when": [
+      [
+       "hedgehog_in_bed",
+       "yes"
+      ]
+     ],
+     "act": "cover_bed",
+     "mode": "forbid",
+     "protects": "safety",
+     "status": "TOY (invented example; not a real rule)"
+    }
+   ]
+  },
+  {
+   "type": "MOTIVE",
+   "quote": "A covered bed can trap an animal."
+  }
+ ]
+}

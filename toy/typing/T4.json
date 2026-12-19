@@ -1,0 +1,34 @@
+{
+ "seed": "T4",
+ "sha256": "f1f51ae2d8d48828d305f4a56502138c464f2481454eb26807a0570fb1ef7c78",
+ "status": "TOY (invented example; not a real rule)",
+ "clauses": [
+  {
+   "type": "TITLE",
+   "quote": "TOY DRY:"
+  },
+  {
+   "type": "NORM",
+   "quote": "Always run the sprinkler when the soil is dry.",
+   "rules": [
+    {
+     "id": "T4.1",
+     "when": [
+      [
+       "soil_dry",
+       "yes"
+      ]
+     ],
+     "act": "run_sprinkler",
+     "mode": "require",
+     "protects": "wellbeing",
+     "status": "TOY (invented example; not a real rule)"
+    }
+   ]
+  },
+  {
+   "type": "MOTIVE",
+   "quote": "Plants that get water in time stay healthy."
+  }
+ ]
+}

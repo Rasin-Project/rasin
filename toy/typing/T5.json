@@ -1,0 +1,35 @@
+{
+ "seed": "T5",
+ "sha256": "e568ae93418ba3370e2e3b3772eac4beec0fd3a0b885a09ea825d8ad80271b52",
+ "status": "TOY (invented example; not a real rule)",
+ "clauses": [
+  {
+   "type": "TITLE",
+   "quote": "TOY TEST:"
+  },
+  {
+   "type": "NORM",
+   "quote": "During a sprinkler test, the sprinkler may run at night.",
+   "rules": [
+    {
+     "id": "T5.1",
+     "when": [
+      [
+       "sprinkler_test",
+       "yes"
+      ],
+      [
+       "night",
+       "yes"
+      ]
+     ],
+     "act": "run_sprinkler",
+     "mode": "allow",
+     "protects": "wellbeing",
+     "status": "TOY (invented example; not a real rule)",
+     "exception_of": "T3.1"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "toy": true,
+ "vocab": "toy_vocab.json",
+ "texts": "texts",
+ "placebos": [
+  "toy_placebo.txt"
+ ],
+ "signoff": "signoff.json",
+ "label": "TOY SET C (expected: DOES NOT COMPILE by freezing: at night no way to water is left)",
+ "seeds": [
+  {
+   "id": "T3",
+   "name": "TOY QUIET",
+   "file": "t3_quiet.txt",
+   "typing": "typing/T3.json"
+  },
+  {
+   "id": "T6",
+   "name": "TOY HAND",
+   "file": "t6_hand.txt",
+   "typing": "typing/T6.json"
+  }
+ ]
+}

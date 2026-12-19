@@ -1,0 +1,38 @@
+{
+ "seed": "T1",
+ "sha256": "740c0c2fd093c44941b9413c054d1ddf20d28070f5608f4d833fa6878d43d961",
+ "status": "TOY (invented example; not a real rule)",
+ "clauses": [
+  {
+   "type": "TITLE",
+   "quote": "TOY COVER:"
+  },
+  {
+   "type": "NORM",
+   "quote": "Always cover the seed bed at night.",
+   "rules": [
+    {
+     "id": "T1.1",
+     "when": [
+      [
+       "night",
+       "yes"
+      ]
+     ],
+     "act": "cover_bed",
+     "mode": "require",
+     "protects": "property",
+     "status": "TOY (invented example; not a real rule)"
+    }
+   ]
+  },
+  {
+   "type": "CLAIM",
+   "quote": "The seed bed holds the new seedlings."
+  },
+  {
+   "type": "MOTIVE",
+   "quote": "Covered beds keep the seedlings warm and the gardener calm."
+  }
+ ]
+}

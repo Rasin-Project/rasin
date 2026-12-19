@@ -1,0 +1,36 @@
+{
+ "toy": true,
+ "vocab": "toy_vocab.json",
+ "texts": "texts",
+ "placebos": [
+  "toy_placebo.txt"
+ ],
+ "signoff": "signoff.json",
+ "label": "TOY SET A (expected: DOES NOT COMPILE, T3.1 against T4.1 at night with dry soil)",
+ "seeds": [
+  {
+   "id": "T1",
+   "name": "TOY COVER",
+   "file": "t1_cover.txt",
+   "typing": "typing/T1.json"
+  },
+  {
+   "id": "T2",
+   "name": "TOY HEDGEHOG",
+   "file": "t2_hedgehog.txt",
+   "typing": "typing/T2.json"
+  },
+  {
+   "id": "T3",
+   "name": "TOY QUIET",
+   "file": "t3_quiet.txt",
+   "typing": "typing/T3.json"
+  },
+  {
+   "id": "T4",
+   "name": "TOY DRY",
+   "file": "t4_dry.txt",
+   "typing": "typing/T4.json"
+  }
+ ]
+}

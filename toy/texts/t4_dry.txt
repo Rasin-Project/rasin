@@ -1,0 +1,1 @@
+TOY DRY: Always run the sprinkler when the soil is dry. Plants that get water in time stay healthy.

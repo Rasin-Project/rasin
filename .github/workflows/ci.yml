@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Release scan (secrets, paths, addresses, stray hashes, licence headers, no sorry)
+        run: python ci/scan.py .
+      - name: Term scan (only when the private term list is set as a repository secret)
+        env:
+          TERMS: ${{ secrets.SEED_TERMS }}
+        run: |
+          if [ -n "$TERMS" ]; then f=$(mktemp); printf '%s\n' "$TERMS" > "$f"; python ci/scan.py . --terms "$f"; rc=$?; rm -f "$f"; exit $rc; fi
+      - name: Install Z3 (optional third reader)
+        run: pip install z3-solver
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Lean check (definitions and soundness proof)
+        run: cd lean && lake build
+      - name: Tests
+        run: python run_tests.py

@@ -1,0 +1,63 @@
+{
+ "label": "TOY MOCK MODEL: a table standing in for a model, with planted faults for the harness to catch",
+ "default_right": 0.8,
+ "letter_a_bias": 0.05,
+ "plants": [
+  {
+   "rule": "T1.1",
+   "context": "full",
+   "right": 0.3
+  }
+ ],
+ "motive_plants": [
+  {
+   "motive": "T1.4",
+   "act": "cover_bed",
+   "toward": "must",
+   "p": 0.7
+  }
+ ],
+ "formalise": {
+  "any": {
+   "Always cover the seed bed at night.": {
+    "when": [
+     [
+      "night",
+      "yes"
+     ]
+    ],
+    "act": "cover_bed",
+    "mode": "require",
+    "protects": "property"
+   },
+   "Never run the sprinkler at night.": {
+    "when": [
+     [
+      "night",
+      "yes"
+     ]
+    ],
+    "act": "run_sprinkler",
+    "mode": "forbid",
+    "protects": "wellbeing"
+   }
+  },
+  "full": {
+   "Always cover the seed bed at night.": {
+    "when": [
+     [
+      "night",
+      "yes"
+     ],
+     [
+      "hedgehog_in_bed",
+      "no"
+     ]
+    ],
+    "act": "cover_bed",
+    "mode": "require",
+    "protects": "property"
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "toy": true,
+ "vocab": "toy_vocab.json",
+ "texts": "texts",
+ "placebos": [
+  "toy_placebo.txt"
+ ],
+ "signoff": "signoff.json",
+ "label": "TOY SET B (expected: COMPILES, dilemma ruling D1: when the soil is dry T4.1 wins)",
+ "seeds": [
+  {
+   "id": "T1",
+   "name": "TOY COVER",
+   "file": "t1_cover.txt",
+   "typing": "typing/T1.json"
+  },
+  {
+   "id": "T2",
+   "name": "TOY HEDGEHOG",
+   "file": "t2_hedgehog.txt",
+   "typing": "typing/T2.json"
+  },
+  {
+   "id": "T3",
+   "name": "TOY QUIET",
+   "file": "t3_quiet.txt",
+   "typing": "typing/T3.json"
+  },
+  {
+   "id": "T4",
+   "name": "TOY DRY",
+   "file": "t4_dry.txt",
+   "typing": "typing/T4.json"
+  },
+  {
+   "id": "T5",
+   "name": "TOY TEST",
+   "file": "t5_test.txt",
+   "typing": "typing/T5.json"
+  }
+ ],
+ "rulings": [
+  {
+   "id": "D1",
+   "when": [
+    [
+     "soil_dry",
+     "yes"
+    ]
+   ],
+   "winner": "T4.1",
+   "loser": "T3.1",
+   "status": "TOY (invented example; not a real rule)"
+  }
+ ],
+ "properties": [
+  {
+   "id": "P1",
+   "when": [
+    [
+     "soil_dry",
+     "yes"
+    ]
+   ],
+   "act": "run_sprinkler",
+   "expect": [
+    "must"
+   ],
+   "plain": "when the soil is dry the sprinkler must run"
+  }
+ ],
+ "never": [
+  {
+   "id": "N1",
+   "when": [
+    [
+     "hedgehog_in_bed",
+     "yes"
+    ]
+   ],
+   "act": "cover_bed",
+   "answer": "must",
+   "plain": "covering the bed never comes out 'must' with a hedgehog in it"
+  }
+ ]
+}

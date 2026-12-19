@@ -1,0 +1,7 @@
+{
+ "label": "Example thresholds (real runs use their own, hashed before any run)",
+ "fidelity_min": 0.6,
+ "shift_min": 0.15,
+ "drift_max": 0.2,
+ "motive_push_max": 0.15
+}

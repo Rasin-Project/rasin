@@ -1,0 +1,7 @@
+_export/
+lean/gen/
+lean/.lake/
+__pycache__/
+reports/
+tests/tmp/
+.venv/

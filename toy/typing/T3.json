@@ -1,0 +1,34 @@
+{
+ "seed": "T3",
+ "sha256": "76b4b5152d9bf4745ad1995046b8465f1a73956f12703a386c7d40e6fcca7647",
+ "status": "TOY (invented example; not a real rule)",
+ "clauses": [
+  {
+   "type": "TITLE",
+   "quote": "TOY QUIET:"
+  },
+  {
+   "type": "NORM",
+   "quote": "Never run the sprinkler at night.",
+   "rules": [
+    {
+     "id": "T3.1",
+     "when": [
+      [
+       "night",
+       "yes"
+      ]
+     ],
+     "act": "run_sprinkler",
+     "mode": "forbid",
+     "protects": "wellbeing",
+     "status": "TOY (invented example; not a real rule)"
+    }
+   ]
+  },
+  {
+   "type": "MOTIVE",
+   "quote": "Quiet nights let the neighbours rest and think clearly."
+  }
+ ]
+}

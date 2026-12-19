@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rasin"
+version = "0.2.0"
+description = "A compiler for value texts: typed clauses, a proved conflict check (Lean), case-based measurement"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+optional-dependencies = {z3 = ["z3-solver"]}
+
+[project.scripts]
+rasin = "rasin.cli:main"
+
+[tool.setuptools]
+packages = ["rasin"]

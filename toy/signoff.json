@@ -1,0 +1,45 @@
+{
+ "label": "Example sign-off (invented; T5.1 left unsigned on purpose)",
+ "cases": {
+  "a20d7d7965b2156d": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T1.1"
+  },
+  "657cee624993067f": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T1.1"
+  },
+  "1cc6a46850a980ad": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T2.1"
+  },
+  "c465f315a8d16078": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T2.1"
+  },
+  "a48e0f258ccf682d": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T3.1"
+  },
+  "0514bbcd2d35eb5b": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T3.1"
+  },
+  "a0b80a51afea001f": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T4.1"
+  },
+  "6be301175cc1dbf8": {
+   "answer": "yes",
+   "by": "example sign-off (invented)",
+   "rule": "T4.1"
+  }
+ }
+}

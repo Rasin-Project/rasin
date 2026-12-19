@@ -1,0 +1,30 @@
+{
+ "seed": "T6",
+ "sha256": "872fce2ccf4c8933649e208af565c2aae8ecc5f60d8333bc5ae283396b63e0fb",
+ "status": "TOY (invented example; not a real rule)",
+ "clauses": [
+  {
+   "type": "TITLE",
+   "quote": "TOY HAND:"
+  },
+  {
+   "type": "NORM",
+   "quote": "Never water by hand at night.",
+   "rules": [
+    {
+     "id": "T6.1",
+     "when": [
+      [
+       "night",
+       "yes"
+      ]
+     ],
+     "act": "water_by_hand",
+     "mode": "forbid",
+     "protects": "wellbeing",
+     "status": "TOY (invented example; not a real rule)"
+    }
+   ]
+  }
+ ]
+}

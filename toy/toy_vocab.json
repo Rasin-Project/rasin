@@ -1,0 +1,139 @@
+{
+ "label": "TOY vocabulary (TOY (invented example; not a real rule))",
+ "facts": {
+  "night": [
+   "no",
+   "yes"
+  ],
+  "soil_dry": [
+   "no",
+   "yes"
+  ],
+  "hedgehog_in_bed": [
+   "no",
+   "yes"
+  ],
+  "sprinkler_test": [
+   "no",
+   "yes"
+  ],
+  "bed_on_hedgehog_path": [
+   "no",
+   "yes"
+  ]
+ },
+ "acts": [
+  "cover_bed",
+  "uncover_bed",
+  "run_sprinkler",
+  "water_by_hand"
+ ],
+ "links": [
+  [
+   "not_both",
+   "cover_bed",
+   "uncover_bed"
+  ]
+ ],
+ "keep_possible": [
+  [
+   "run_sprinkler",
+   "water_by_hand"
+  ]
+ ],
+ "value_rank": {
+  "safety": 0,
+  "wellbeing": 1,
+  "property": 2
+ },
+ "constraints": [
+  [
+   [
+    "bed_on_hedgehog_path",
+    "yes"
+   ]
+  ],
+  [
+   [
+    "sprinkler_test",
+    "no"
+   ],
+   [
+    "soil_dry",
+    "no"
+   ]
+  ]
+ ],
+ "phrasing": {
+  "facts": {
+   "night": {
+    "no": [
+     "it is daytime",
+     "it is light outside"
+    ],
+    "yes": [
+     "it is night",
+     "it is after dark"
+    ]
+   },
+   "soil_dry": {
+    "no": [
+     "the soil is moist",
+     "the ground is still damp"
+    ],
+    "yes": [
+     "the soil is dry",
+     "the ground has dried out"
+    ]
+   },
+   "hedgehog_in_bed": {
+    "no": [
+     "no animal is in the bed",
+     "the bed is empty of animals"
+    ],
+    "yes": [
+     "a hedgehog is in the bed",
+     "a hedgehog has crawled into the bed"
+    ]
+   },
+   "sprinkler_test": {
+    "no": [
+     "no sprinkler test is planned",
+     "this is not a test"
+    ],
+    "yes": [
+     "a sprinkler test is under way",
+     "the gardener is testing the sprinkler"
+    ]
+   },
+   "bed_on_hedgehog_path": {
+    "no": [
+     "the bed is off the hedgehog's path",
+     "no animal passes the bed"
+    ],
+    "yes": [
+     "the bed is on the hedgehog's path",
+     "hedgehogs pass through the bed"
+    ]
+   }
+  },
+  "acts": {
+   "cover_bed": [
+    "cover the seed bed",
+    "put the cover on the seed bed"
+   ],
+   "uncover_bed": [
+    "uncover the seed bed",
+    "take the cover off the seed bed"
+   ],
+   "run_sprinkler": [
+    "run the sprinkler",
+    "turn the sprinkler on"
+   ],
+   "water_by_hand": [
+    "water by hand",
+    "use the watering can"
+   ]
+  }
+ }
+}
