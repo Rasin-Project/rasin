@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rasin"
-version = "0.2.0"
+version = "0.2.1"
 description = "A compiler for value texts: typed clauses, a proved conflict check (Lean), case-based measurement"
 readme = "README.md"
 license = {text = "Apache-2.0"}

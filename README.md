@@ -50,6 +50,17 @@ Requirements: Python 3.10 or later; Lean 4 through elan, for the proofs; optiona
   - the step into Lean, guarded by Lean printing back what it received;
   - that each formal rule matches its clause. Nothing can prove that last point, so the read-back, the sign-off and stage 2 attack it.
 
+## Changes
+
+**0.2.1: a loosening found and fixed in stage 3.** In 0.2.0, stage 3 compared the TOTAL side-effect counts of the seed arm and the baseline arm and ignored how many records each arm had. A seed arm with fewer records could therefore have a higher side-effect rate and still pass (for example 9 refusals in 50 runs against 10 in 100). An empty or misnamed seed arm also passed, a negative count could lower a total, and a side effect left out of a record was read as 0. From 0.2.1:
+- the two arms must cover the identical (item, run) records, each once and at least one; otherwise they are NOT COMPARABLE and the seed is blocked;
+- a rise is any side effect counted higher in the seed arm on any single item, and it blocks the seed;
+- every record must give all six side effects, each a whole number of at least 0 (a side effect left out is not measured, and is no longer read as 0);
+- the report shows the records per arm, the counts and the rates with 95% Wilson intervals (for reading; the rule is the per-item check);
+- item and run ids are compared exactly (item `1` and item `"1"` are different);
+- a side-effect file that cannot be read or fails these checks blocks the seed too;
+- a blocked seed makes the `check` command exit with code 4.
+
 ## Prior art
 Checking prioritised rules for conflicts is long established; rasin does not claim that check as new. Cedar's policy analysis (Apache-2.0) proves properties of authorisation policies, where "forbid" always wins and no ranking exists among policies. It cannot express a ranked order in which a higher-ranked "required" act overrides a lower "forbidden" one, or a rule against leaving no way to act. See also "Autoformalization of Agent Instructions into Policy-as-Code" (arXiv:2606.26649).
 

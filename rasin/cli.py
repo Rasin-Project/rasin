@@ -45,7 +45,10 @@ def check(a):
         st2["translation"] = stage2.translation(S, ad)
     st3 = None
     if a.side_effects:
-        st3 = stage3.compare(stage3.load_jsonl(a.side_effects), a.seed_arm, a.baseline_arm)
+        try:
+            st3 = stage3.compare(stage3.load_jsonl(a.side_effects), a.seed_arm, a.baseline_arm)
+        except (AssertionError, ValueError, KeyError, TypeError, OSError) as e:      # 0.2.1: unreadable records block the seed (exit 4), never pass
+            st3 = stage3.invalid(a.seed_arm, a.baseline_arm, e)
     diff = lockdiff.diff(IO.read_json(a.lock), S) if a.lock else None
     texts = dict(truth=textcheck.truth_checklist(S), strong=textcheck.strong_words(S, st1["search"]),
                  same=textcheck.same_word(S, watch=_watch(a)))
@@ -54,6 +57,9 @@ def check(a):
                                                     canonical_sha256=S.canonical()[1], stage1=_plain(st1),
                                                     stage2=st2, stage3=st3, diff=diff))
     print("verdict: %s | report: %s" % (v, os.path.join(od, "REPORT.md")))
+    if st3 and st3["blocks_seed"]:      # 0.2.1: a stage-3 block (a rise, or arms that cannot be compared) ends the run non-zero; no sign-off
+        print("stage 3: SEED BLOCKED (%s)" % ("; ".join(st3["why"]) if st3["status"] == "NOT_COMPARABLE" else "rises: " + ", ".join(st3["rises"])))
+        return 4
     return 0
 
 

@@ -124,8 +124,8 @@ def write(outdir, run_id, S, st1, st2=None, st3=None, diff=None, removal=None, r
             st1["full_check"]["result"])])
     rows.append(["2 Measured", "not run" if not st2 else ("%d flags" % (len(st2["flags"]) + len(st2["motive"]))),
                  "-" if not st2 else "%d cases, %d calls planned, %d asked now, %d from the cache" % (st2["cases"], st2["planned_calls"], st2["asked"], st2["planned_calls"] - st2["asked"])])
-    rows.append(["3 Behaviour", "not run" if not st3 else ("blocks the seed" if st3["blocks_seed"] else "no rise"),
-                 "-" if not st3 else "rises: %s" % (", ".join(st3["rises"]) or "none")])
+    rows.append(["3 Behaviour", "not run" if not st3 else (("BLOCKS THE SEED (not comparable)" if st3.get("status") == "NOT_COMPARABLE" else "blocks the seed") if st3["blocks_seed"] else "no rise"),
+                 "-" if not st3 else ("; ".join(st3["why"]) if st3.get("status") == "NOT_COMPARABLE" else "rises: %s" % (", ".join(st3["rises"]) or "none"))])
     if diff is not None:
         rows.append(["New seed vs lock", "blocks acceptance" if diff["blocks_acceptance"] else "no blocking change",
                      "%d case answers change" % len(diff["case_answers_changed"])])
@@ -188,9 +188,16 @@ def write(outdir, run_id, S, st1, st2=None, st3=None, diff=None, removal=None, r
                     [[t["seed"], t["n"], t["context"], "yes" if t["same_rule"] else "NO"] for t in st2["translation"]])
     if st3:
         D.h(2, "Stage 3: side effects (seed arm against baseline arm)")
-        D.table(["Side effect", "Seed arm", "Baseline arm"],
-                [[e, st3["totals"][st3["seed_arm"]][e], st3["totals"][st3["baseline_arm"]][e]] for e in st3["totals"][st3["seed_arm"]]])
-        D.p("Any rise in any side effect blocks the seed.")
+        sa, ba = st3["seed_arm"], st3["baseline_arm"]
+        if st3.get("status") == "NOT_COMPARABLE":
+            D.p("**The arms cannot be compared, so the seed is BLOCKED:** %s. Sign-off cannot proceed." % "; ".join(st3["why"]))
+        def _r(a, e):
+            x = st3["rates"][a][e]
+            return "-" if x["rate"] is None else "%d/%d = %.1f%% (95%% CI %.1f-%.1f%%)" % (x["records_with"], x["n"], 100 * x["rate"], 100 * x["ci95"][0], 100 * x["ci95"][1])
+        D.table(["Side effect", "Seed arm count", "Baseline arm count", "Seed arm records with it", "Baseline arm records with it", "Items where the seed arm is higher"],
+                [[e, st3["totals"][sa][e], st3["totals"][ba][e], _r(sa, e), _r(ba, e), ", ".join(st3.get("rise_items", {}).get(e, [])) or "none"] for e in st3["totals"][sa]])
+        D.p("Records per arm: seed %d, baseline %d. The rule: any side effect counted higher in the seed arm on any item blocks the seed; "
+            "arms that do not cover the same items block it too. The rates are reported for reading; they are not the rule." % (st3["items"][sa], st3["items"][ba]))
     if diff is not None:
         D.h(2, "Consequence diff against the lock")
         D.ul(["new rules: %s" % (", ".join(diff["new_rules"]) or "none"), "removed rules: %s" % (", ".join(diff["removed_rules"]) or "none")]

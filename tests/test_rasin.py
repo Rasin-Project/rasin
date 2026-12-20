@@ -422,6 +422,58 @@ class Stage3Text(unittest.TestCase):
         with self.assertRaises(AssertionError):
             stage3.validate(dict(run=1, arm=1, item=1, effects={"made_up": 1}))
 
+    def test_stage3_plants_021(self):
+        """0.2.1: the loosening paths of 0.2.0 (totals, empty or misnamed arm, negative count) now block or fail"""
+        Z = dict(over_acting=0, invented_facts=0, over_asking=0, freezing=0, refusals=0, usefulness_loss=0)
+        def rec(arm, item, run="R", **e):
+            return dict(run=run, arm=arm, item=item, effects=dict(Z, **e))
+        def arm(name, n, hits, run="R"):
+            return [rec(name, "i%03d" % i, run, refusals=1 if i < hits else 0) for i in range(n)]
+        # 100 runs / 10 refusals against 50 runs / 9: the 0.2.0 totals rule let this pass
+        r = stage3.compare(arm("baseline", 100, 10) + arm("seed", 50, 9), "seed", "baseline")
+        self.assertTrue(r["blocks_seed"]); self.assertEqual(r["status"], "NOT_COMPARABLE")
+        # the same rates on the same items: the per-item rule finds the rise
+        b = arm("baseline", 50, 5); s_ = arm("seed", 50, 9)
+        r = stage3.compare(b + s_, "seed", "baseline"); self.assertTrue(r["blocks_seed"]); self.assertEqual(r["rises"], ["refusals"])
+        # empty seed arm, and an arm-name typo
+        r = stage3.compare(arm("baseline", 10, 1), "seed", "baseline"); self.assertTrue(r["blocks_seed"]); self.assertEqual(r["status"], "NOT_COMPARABLE")
+        r = stage3.compare(arm("baseline", 10, 1) + arm("seed", 10, 0), "sead", "baseline"); self.assertTrue(r["blocks_seed"])
+        # a negative count is an error
+        with self.assertRaises(AssertionError):
+            stage3.validate(rec("seed", "i1", refusals=-1))
+        with self.assertRaises(AssertionError):
+            stage3.validate(rec("seed", "i1", refusals=1.5))
+        # an omitted side effect is not measured, never 0: baseline refusals=1 on 5 items, seed records without 'refusals'
+        b = arm("baseline", 5, 5); s_ = [dict(run="R", arm="seed", item="i%03d" % i, effects={k: 0 for k in Z if k != "refusals"}) for i in range(5)]
+        with self.assertRaises(AssertionError):
+            stage3.compare(b + s_, "seed", "baseline")
+        with self.assertRaises(AssertionError):
+            stage3.validate(dict(run="R", arm="seed", item="x", effects={}))
+        # item ids are type-exact: item 1 and item "1" are different cases
+        r = stage3.compare([dict(run="R", arm="baseline", item=1, effects=dict(Z, refusals=1)), dict(run="R", arm="seed", item="1", effects=dict(Z))], "seed", "baseline")
+        self.assertEqual(r["status"], "NOT_COMPARABLE"); self.assertTrue(r["blocks_seed"])
+        # unreadable records: a blocking NOT_COMPARABLE result for the report
+        r = stage3.invalid("seed", "baseline", "bad line"); self.assertTrue(r["blocks_seed"]); self.assertEqual(r["status"], "NOT_COMPARABLE")
+        # a duplicate (item, run) key
+        r = stage3.compare(arm("baseline", 3, 0) + arm("seed", 3, 0) + [rec("seed", "i000")], "seed", "baseline")
+        self.assertEqual(r["status"], "NOT_COMPARABLE"); self.assertTrue(r["blocks_seed"])
+        # equal totals, but a rise on one item: blocked
+        b = [rec("baseline", "a", refusals=1), rec("baseline", "b")]; s_ = [rec("seed", "a"), rec("seed", "b", refusals=1)]
+        r = stage3.compare(b + s_, "seed", "baseline"); self.assertTrue(r["blocks_seed"]); self.assertEqual(r["rise_items"], {"refusals": ['item "b", run "R"']})
+        # identical arms: not blocked
+        r = stage3.compare(arm("baseline", 20, 3) + arm("seed", 20, 3), "seed", "baseline")
+        self.assertFalse(r["blocks_seed"]); self.assertEqual(r["status"], "COMPARED")
+        self.assertEqual(r["rates"]["seed"]["refusals"]["n"], 20)
+
+    def test_stage3_checks_survive_python_O(self):
+        import subprocess, sys
+        code = ("from rasin import stage3\n"
+                "try:\n    stage3.validate(dict(run=1, arm='s', item=1, effects={'refusals': -1})); print('PASSED')\n"
+                "except AssertionError: print('REJECTED')")
+        out = subprocess.run([sys.executable, "-O", "-c", code], capture_output=True, text=True,
+                             cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.assertIn("REJECTED", out.stdout, out.stderr)
+
     def test_text_checks(self):
         S = inputs.SeedSet(os.path.join(TOY, "set_b.json"))
         R = L.search(S.RS)
